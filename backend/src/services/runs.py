@@ -1,9 +1,8 @@
-import math
-
 from fastapi import HTTPException
 from sqlalchemy import select
 
 from src.constants.workflow import Decision, Role, RunStatus
+from src.domain.settings import parse_settings
 from src.domain.project import SPEC
 from src.models.review import Review
 from src.models.run import Run
@@ -34,18 +33,7 @@ def get_run(session, run_id, actor):
 
 
 def validate_settings(settings):
-    parameters = {item['key']: item for item in SPEC['settings']}
-    if settings.keys() - parameters.keys():
-        raise ValueError('存在本项目未定义的运行参数')
-    checked = {}
-    for key, parameter in parameters.items():
-        value = settings.get(key, parameter['default'])
-        if not math.isfinite(value) or not parameter['min'] <= value <= parameter['max']:
-            raise ValueError(f"{parameter['label']}超出范围")
-        if parameter['step'] == 1 and value != int(value):
-            raise ValueError(f"{parameter['label']}必须是整数")
-        checked[key] = int(value) if parameter['step'] == 1 else value
-    return checked
+    return parse_settings(settings or {})
 
 
 def create_run(session, payload, actor):

@@ -45,7 +45,7 @@ API 绑定 `127.0.0.1:19433`，OpenAPI 文件位于 `http://127.0.0.1:19433/api/
 | 预览来源 | `GET /api/datasets/{dataset_id}` | `offset` 和 `limit` 分页 |
 | 提交和查看运行 | `POST /api/runs`、`GET /api/runs/{run_id}` | 提交 `label`、`dataset_id` 和可选的 `settings`，查询运行状态和结果 |
 | 签核交班 | `POST /api/runs/{run_id}/review` | 提交 `decision` 和 `note`，签核通过用 `approved` |
-| 下载结果 | `GET /api/runs/{run_id}/export/{key}` | `pending_routes`、`holdout_by_shift`、`holdout_by_label`、`holdout_predictions`、`training_profile` |
+| 下载结果 | `GET /api/runs/{run_id}/export/{key}` | `pending_routes`、`holdout_by_shift`、`holdout_by_label`、`holdout_predictions`、`training_profile`、`handoff_manifest`、`retained_shifts` |
 | 查审计记录 | `GET /api/audit` | 管理员近期操作记录 |
 
 ## 本地开发

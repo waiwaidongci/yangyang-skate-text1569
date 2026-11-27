@@ -47,7 +47,10 @@ class RoutingModel:
         for ticket, values, matches in zip(
             rows, self.classifier.predict_proba(matrix), matrix.getnnz(axis=1), strict=True,
         ):
-            scores = {str(label): float(value) for label, value in zip(self.classifier.classes_, values, strict=True)}
+            raw_scores = {str(label): float(value) for label, value in zip(self.classifier.classes_, values, strict=True)}
+            # Isolation can leave a diagnostic model without every class.  Keep
+            # the published three-score contract complete in that no-sign case.
+            scores = {label: raw_scores.get(label, 0.0) for label in STATIONS}
             matches = int(matches)
             ranked = sorted(scores, key=lambda label: (-scores[label], label))
             gap = scores[ranked[0]] - scores[ranked[1]]

@@ -35,6 +35,19 @@ def scope_result(scope: str, entries: list[Prediction], baseline_label: str) -> 
     predicted = [entry.label for entry in entries]
     classes = class_comparison(truth, predicted, baseline_label)
     accepted = [entry for entry in entries if entry.manual_reason is None]
+    if not entries:
+        result = {
+            "scope": scope,
+            "tickets": 0,
+            "accuracy": None,
+            "macro_f1": mean(row["f1"] for row in classes),
+            "baseline_accuracy": None,
+            "baseline_macro_f1": mean(row["baseline_f1"] for row in classes),
+            "manual_tickets": 0,
+            "auto_coverage": None,
+            "auto_accuracy": None,
+        }
+        return result, classes
     return {
         "scope": scope,
         "tickets": len(entries),
